@@ -5,11 +5,13 @@ public class SceneManagement : MonoBehaviour
     public GameObject[] scenes;
     public GameObject[] uiElements;
     public GameObject vehicleObj;
+    public GameObject staryObj;
     public BuildingElements buildingElements;
     public int sceneOpen;
     private void Start()
     {
         sceneOpen = 2;
+        staryObj.SetActive(false);
     }
     private void Update()
     {
@@ -59,6 +61,7 @@ public class SceneManagement : MonoBehaviour
     {
         sceneOpen = 1;
         RemoveRigidbody();
+        staryObj.SetActive(true);
     }
     public void RemoveRigidbody()
     {

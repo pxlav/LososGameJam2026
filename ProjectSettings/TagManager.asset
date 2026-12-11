@@ -6,6 +6,9 @@ TagManager:
   tags:
   - Draggable
   - VehicleBuilding
+  - Road
+  - Beer
+  - CrashBeer
   layers:
   - Default
   - TransparentFX

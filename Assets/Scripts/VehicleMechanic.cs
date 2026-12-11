@@ -6,13 +6,25 @@ public class VehicleMechanic : MonoBehaviour
 {
     public float acceleration = 12f;
     public float brakeForce = 25f;
-    public float maxSpeed = 30f;   // m/s (30 = 108 km/h)
+    public float maxSpeed;
     public float turnSpeed = 100f;
-    public float grip = 5f; 
+    public float grip = 5f;
+    public bool isBuff;
+    public bool isDeBuff;
+    public float buffTimer;
+    public float deBuffTimer;
+    public float speedMultipler;
+    public float speedDeplerer;
+    public RoadDetector roadDetector;
     Rigidbody rb;
 
     void Start()
     {
+        buffTimer = 5.0f;
+        deBuffTimer = 5.0f;
+        isBuff = false;
+        isDeBuff = false;
+        maxSpeed = 30f;
         rb = GetComponent<Rigidbody>();
         //rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
@@ -25,9 +37,65 @@ public class VehicleMechanic : MonoBehaviour
         material.frictionCombine = PhysicMaterialCombine.Minimum;
 #endif
     }
-
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.tag == "Beer")
+        {
+            Buff();
+            Destroy(other.gameObject);
+        }
+        if (other.tag == "CrashBeer")
+        {
+            DeBuff();
+            Destroy(other.gameObject);
+        }
+    }
+    public void Buff()
+    {
+        isBuff = true;
+    }
+    public void DeBuff()
+    {
+        isDeBuff = true;
+    }
     void FixedUpdate()
     {
+        if (isBuff == true)
+        {
+            speedMultipler = 2;
+            buffTimer -= Time.deltaTime;
+            if (buffTimer <= 0)
+            {
+                buffTimer = 5.0f;
+                isBuff = false;
+            }
+        }
+        else
+        {
+            speedMultipler = 1;
+        }
+        if (isDeBuff == true)
+        {
+            speedDeplerer = 0.2f;
+            deBuffTimer -= Time.deltaTime;
+            if (deBuffTimer <= 0)
+            {
+                deBuffTimer = 5.0f;
+                isDeBuff = false;
+            }
+        }
+        else
+        {
+            speedDeplerer = 1;
+        }
+        if (roadDetector.isTouchingRoad == true)
+        {
+            maxSpeed = 30 * speedMultipler * speedDeplerer;
+        }
+        else
+        {
+            maxSpeed = 3 * speedMultipler * speedDeplerer;
+        }
         Keyboard kb = Keyboard.current;
         if (kb == null) return;
 
