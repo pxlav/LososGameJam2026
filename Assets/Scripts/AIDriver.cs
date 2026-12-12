@@ -14,6 +14,17 @@ public class AIDriver : MonoBehaviour
     private float currentSpeed = 0f;
     private bool finished = false;
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if(other.tag == "CrashBeer")
+        {
+            Destroy(other.gameObject);
+        }
+        if (other.tag == "Beer")
+        {
+            Destroy(other.gameObject);
+        }
+    }
     void Update()
     {
         if (finished || waypoints.Length == 0)
